@@ -110,7 +110,7 @@ export default async function SeriesDetailPage({ params }: PageProps) {
                     </time>
                   )}
 
-                  {post.readingTime && <span>{post.readingTime}</span>}
+                  {post.readingTime !== undefined && <span>{post.readingTime} min read</span>}
 
                   {post.frontmatter.tags && post.frontmatter.tags.length > 0 && (
                     <div className="flex gap-2">

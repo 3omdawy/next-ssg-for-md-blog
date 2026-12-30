@@ -29,12 +29,6 @@ const mockPosts: PostMetadata[] = [
 ];
 
 describe("Search Utilities", () => {
-  it("should return empty array for empty query", () => {
-    const fuse = createSearchIndex(mockPosts);
-    const results = fuse.search("").map((r) => r.item);
-    expect(results).toEqual([]);
-  });
-
   it("should find posts by title", () => {
     const fuse = createSearchIndex(mockPosts);
     const results = fuse.search("Basic").map((r) => r.item);

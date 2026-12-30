@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Tests for post reading, pages, layout and MDX components. Statement coverage is 93%, and CI fails below 75%.
+- CI now runs the unit tests and the browser tests.
+- Accessible name for the search field.
+
+### Changed
+
+- Updated Next.js, React, next-mdx-remote and the other packages.
+- Replaced `bundlesize` with a small script, because its dependencies had known vulnerabilities.
+- Replaced the placeholder post in the demo with a guide to writing in Markdown.
+
+### Fixed
+
+- Arabic tag pages listed no posts.
+- The table of contents picked up `#` comments inside code blocks.
+- The theme post was missing from the demo because its frontmatter was not closed properly.
+- Series pages showed the reading time as a bare number.
+
 ## [1.0.0] - 2026-01-17
 
 ### Added

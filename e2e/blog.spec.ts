@@ -18,8 +18,10 @@ test.describe("Blog E2E Tests", () => {
   test("Search functionality", async ({ page }) => {
     await page.goto("/blog");
     const searchInput = page.getByPlaceholder("Search posts...");
-    await searchInput.fill("Your Post");
-    await expect(page.getByRole("link", { name: "Your Post Title" }).first()).toBeVisible();
+    await searchInput.fill("Writing a Post");
+    await expect(
+      page.getByRole("link", { name: "Writing a Post in Markdown" }).first()
+    ).toBeVisible();
   });
 
   test("Dark mode toggle works", async ({ page }) => {

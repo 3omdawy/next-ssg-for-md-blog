@@ -30,8 +30,8 @@ export function Search({ posts }: SearchProps) {
   }, [posts]);
 
   const results = useMemo(() => {
-    if (!query) return [];
-    return fuse.search(query).map((result) => result.item);
+    if (!query.trim()) return [];
+    return fuse.search(query.trim()).map((result) => result.item);
   }, [fuse, query]);
 
   return (
@@ -46,6 +46,7 @@ export function Search({ posts }: SearchProps) {
           }}
           onFocus={() => setIsOpen(true)}
           placeholder="Search posts..."
+          aria-label="Search posts"
           className="w-full px-4 py-2 pl-10 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
         />
         <svg
@@ -63,7 +64,7 @@ export function Search({ posts }: SearchProps) {
         </svg>
       </div>
 
-      {isOpen && query && (
+      {isOpen && query.trim() && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
           <div className="absolute top-full left-0 right-0 mt-2 bg-background border border-border rounded-lg shadow-xl z-20 max-h-96 overflow-y-auto">

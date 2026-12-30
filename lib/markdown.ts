@@ -87,12 +87,15 @@ export function generateExcerpt(content: string, length: number = 160): string {
  * Extract table of contents from markdown
  */
 export function extractTableOfContents(markdown: string) {
+  // Skip fenced code, where a line such as "# install" is a comment and not a heading
+  const withoutCode = markdown.replace(/^(```|~~~)[\s\S]*?^\1/gm, "");
+
   const headingRegex = /^(#{1,6})\s+(.+)$/gm;
   const headings = [];
   const slugCounts: Record<string, number> = {};
   let match;
 
-  while ((match = headingRegex.exec(markdown)) !== null) {
+  while ((match = headingRegex.exec(withoutCode)) !== null) {
     const level = match[1].length;
     const text = match[2].trim();
 

@@ -12,14 +12,16 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],
-      include: ["src/**/*.ts", "src/**/*.tsx", "lib/**/*.ts"],
+      include: ["src/**/*.{ts,tsx}", "lib/**/*.ts", "components/**/*.tsx"],
       exclude: [
         "**/*.d.ts",
-        "**/*.test.ts",
+        "**/*.test.{ts,tsx}",
+        "src/test/**",
         "**/config.ts",
         "next.config.ts",
         "tailwind.config.ts",
       ],
+      thresholds: { statements: 75, branches: 75, functions: 75, lines: 75 },
     },
   },
   resolve: {
