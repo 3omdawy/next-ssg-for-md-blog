@@ -9,7 +9,8 @@
 > **A modern, stable blog framework** built with Next.js 16. Fork it, add your content, and you're ready to publish!
 
 🔗 **[Live Demo](https://next-ssg-for-md-blog.vercel.app/)** | 📖 **[Documentation](./docs/)** | 🏗️ **[Architecture](./docs/ARCHITECTURE.md)** | ⚖️ **[Attributions](./ATTRIBUTIONS.md)**
-![Coverage](https://img.shields.io/badge/coverage-75%25-green)
+[![CI](https://github.com/3omdawy/next-ssg-for-md-blog/actions/workflows/ci.yml/badge.svg)](https://github.com/3omdawy/next-ssg-for-md-blog/actions/workflows/ci.yml)
+![Statement coverage](https://img.shields.io/badge/statement%20coverage-93%25-green)
 🚀 **[Quick Start](#-quick-start-5-minutes-to-your-blog)**
 
 ---
@@ -222,7 +223,7 @@ export const config = {
   site: {
     name: process.env.SITE_NAME || "Your Blog Name", // ⬅️ CHANGE THIS
     description: process.env.SITE_DESCRIPTION || "Your description", // ⬅️ CHANGE THIS
-    url: process.env.SITE_URL || "https://yourdomain.com", // ⬅️ CHANGE THIS
+    url: normalizeSiteUrl(process.env.SITE_URL), // ⬅️ SET SITE_URL
     author: "Your Name", // ⬅️ CHANGE THIS
   },
   language: "default", // 'ar' for RTL, 'ltr' for LTR, 'default' for auto-detect

@@ -91,6 +91,9 @@ export async function ArticleContent({
           source={content}
           components={components}
           options={{
+            // Posts are written by the site owner, so expressions such as items={[...]} are allowed.
+            // blockDangerousJS stays on by default.
+            blockJS: false,
             mdxOptions: {
               remarkPlugins: [remarkGfm],
               rehypePlugins: [

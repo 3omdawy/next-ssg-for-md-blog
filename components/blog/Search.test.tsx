@@ -60,4 +60,13 @@ describe("Search", () => {
     // So input value in DOM should update if it's controlled.
     expect(input).toHaveValue("");
   });
+
+  it("shows nothing for an empty or blank query", () => {
+    render(<Search posts={mockPosts} />);
+    const input = screen.getByLabelText("Search posts");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "   " } });
+    expect(screen.queryByText("First Post")).not.toBeInTheDocument();
+    expect(screen.queryByText(/No results found/)).not.toBeInTheDocument();
+  });
 });

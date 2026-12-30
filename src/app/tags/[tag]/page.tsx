@@ -24,7 +24,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const { tag } = await params;
+  const { tag: encodedTag } = await params;
+  const tag = decodeURIComponent(encodedTag);
   return {
     title: `Posts tagged "${tag}" | ${config.site.name}`,
     description: `Browse all articles tagged with ${tag}`,
@@ -33,8 +34,8 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function TagPage({ params }: PageProps) {
   const { tag } = await params;
-  const posts = await getPostsByTag(tag);
   const decodedTag = decodeURIComponent(tag);
+  const posts = await getPostsByTag(decodedTag);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">

@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { calculateReadingTime, generateExcerpt, isArabicText } from "./markdown";
+import {
+  calculateReadingTime,
+  extractTableOfContents,
+  generateExcerpt,
+  isArabicText,
+  markdownToHtml,
+  parseMarkdown,
+} from "./markdown";
 
 describe("Markdown Utilities", () => {
   describe("calculateReadingTime", () => {
@@ -46,6 +53,48 @@ describe("Markdown Utilities", () => {
       // Majority English (Ensure Arabic is < 30%)
       // "Hello World This is English" (23 chars) + "مرحبا" (5 chars) = 5/28 = 0.17
       expect(isArabicText("Hello World This is English مرحبا")).toBe(false);
+    });
+  });
+
+  describe("parseMarkdown", () => {
+    it("separates the frontmatter from the content", () => {
+      const { frontmatter, content } = parseMarkdown('---\ntitle: "Hello"\n---\n\nBody');
+      expect(frontmatter.title).toBe("Hello");
+      expect(content.trim()).toBe("Body");
+    });
+  });
+
+  describe("markdownToHtml", () => {
+    it("renders tables, highlighted code and raw HTML", async () => {
+      const html = await markdownToHtml(
+        '| A |\n| - |\n| 1 |\n\n```js\nconst a = 1;\n```\n\n<div class="note">Hi</div>'
+      );
+      expect(html).toContain("<td>1</td>");
+      expect(html).toContain("hljs");
+      expect(html).toContain('<div class="note">Hi</div>');
+    });
+  });
+
+  describe("extractTableOfContents", () => {
+    it("numbers repeated headings and keeps Arabic letters", () => {
+      expect(extractTableOfContents("## Setup\n\n### Setup\n\n## مرحبا بك")).toEqual([
+        { id: "setup", text: "Setup", level: 2 },
+        { id: "setup-1", text: "Setup", level: 3 },
+        { id: "مرحبا-بك", text: "مرحبا بك", level: 2 },
+      ]);
+    });
+
+    it("ignores comments inside code blocks", () => {
+      const markdown = "## Install\n\n```bash\n# Get the packages\nnpm ci\n```\n\n## Run";
+      expect(extractTableOfContents(markdown).map((item) => item.text)).toEqual(["Install", "Run"]);
+    });
+
+    it("links to the same ids as the rendered headings", async () => {
+      const markdown = "## Getting started\n\n## Getting started\n\n## البداية";
+      const html = await markdownToHtml(markdown);
+      for (const { id } of extractTableOfContents(markdown)) {
+        expect(html).toContain(`id="${id}"`);
+      }
     });
   });
 });

@@ -47,7 +47,7 @@ This blog supports two deployment modes:
 
 ### Get Started
 
-Browse our [articles](/blog) or filter by [tags](/tags) to find content that interests you.
+Browse our [articles](/blog) or follow a [series](/series) to find content that interests you.
 
 <div class="alert alert-success">
 Happy reading! 📚
