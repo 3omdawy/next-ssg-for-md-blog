@@ -223,7 +223,7 @@ export const config = {
   site: {
     name: process.env.SITE_NAME || "Your Blog Name", // ⬅️ CHANGE THIS
     description: process.env.SITE_DESCRIPTION || "Your description", // ⬅️ CHANGE THIS
-    url: process.env.SITE_URL || "https://yourdomain.com", // ⬅️ CHANGE THIS
+    url: normalizeSiteUrl(process.env.SITE_URL), // ⬅️ SET SITE_URL
     author: "Your Name", // ⬅️ CHANGE THIS
   },
   language: "default", // 'ar' for RTL, 'ltr' for LTR, 'default' for auto-detect

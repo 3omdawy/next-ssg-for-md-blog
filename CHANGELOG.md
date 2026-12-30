@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The table of contents picked up `#` comments inside code blocks.
 - The theme post was missing from the demo because its frontmatter was not closed properly.
 - Series pages showed the reading time as a bare number.
+- `SITE_URL` now also works without `https://`.
 
 ## [1.0.0] - 2026-01-17
 
